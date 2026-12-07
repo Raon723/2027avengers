@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성공 서포터즈 어벤져스팀 근무일정</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --blue:#2563eb; --blue-d:#1e40af; --blue-l:#eff6ff; --blue-m:#bfdbfe;
+  --orange:#ea7a0c; --orange-l:#fff4e6; --orange-m:#fed7aa;
+  --ink:#1f2937; --sub:#6b7280; --line:#e5e7eb; --bg:#f5f7fb; --card:#fff; --off:#f3f4f6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header{background:linear-gradient(120deg,var(--blue-d),var(--blue));color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+header h1{font-size:20px;margin:0;display:flex;align-items:center;gap:8px}
+.ver{font-size:11px;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 8px;font-weight:600}
+.demo{font-size:11px;background:var(--orange);border-radius:999px;padding:2px 8px;font-weight:700}
+.tabs{display:flex;gap:6px}
+.tabs button{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:600}
+.tabs button.on{background:#fff;color:var(--blue-d)}
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);padding:20px;margin-bottom:16px}
+.card h2{font-size:17px;margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.login{max-width:380px;margin:40px auto}
+.login p{color:var(--sub);font-size:14px;margin:0 0 16px;line-height:1.5}
+label.f{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px;font-weight:600}
+input[type=text],input[type=password],input[type=date],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue-m);border-color:var(--blue)}
+.btn{border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:700;background:var(--blue);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.full{width:100%;margin-top:16px;padding:12px}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue-m)}
+.btn.warn{background:#fff;color:var(--orange);border:1px solid var(--orange-m)}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.hidden{display:none!important}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.stat .k{font-size:12px;color:var(--sub);font-weight:600}
+.stat .v{font-size:22px;font-weight:800;margin-top:4px}
+.stat .v small{font-size:13px;font-weight:600;color:var(--sub);margin-left:2px}
+.hello{font-size:18px;font-weight:700}
+.hello small{font-weight:500;color:var(--sub);font-size:14px;margin-left:6px}
+
+/* 달력 */
+.calnav{display:flex;align-items:center;gap:8px}
+.calnav b{min-width:110px;text-align:center;font-size:16px}
+.calnav button{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:16px}
+.calnav button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .h{text-align:center;font-size:12px;font-weight:700;color:var(--sub);padding:4px 0}
+.cal .h.sun{color:var(--orange)} .cal .h.sat{color:var(--blue)}
+.day{min-height:78px;border:1px solid var(--line);border-radius:10px;padding:6px;background:#fff;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:3px;overflow:hidden;transition:.12s}
+.day:hover{border-color:var(--blue)}
+.day .n{font-size:13px;font-weight:700}
+.day.blank{border:0;background:transparent;cursor:default}
+.day.off{background:var(--off);color:#9ca3af;cursor:not-allowed}
+.day.off:hover{border-color:var(--line)}
+.day .tag{font-size:10px;color:#9ca3af}
+.day.sel{background:var(--orange-l);border:2px solid var(--orange)}
+.day.sel::after{content:"✓";position:absolute;top:4px;right:6px;color:var(--orange);font-weight:900}
+.day.mine{background:var(--blue-l);border-color:var(--blue-m)}
+.day.today .n{background:var(--ink);color:#fff;border-radius:999px;padding:0 6px;align-self:flex-start}
+.chip{font-size:11px;border-radius:6px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--blue);color:#fff;font-weight:600}
+.chip.s-완료{background:var(--blue-d)}
+.chip.s-불참{background:var(--orange)}
+.chip.s-예정{background:#fff;color:var(--blue-d);border:1px solid var(--blue-m)}
+.chip.click{cursor:pointer}
+.more{font-size:11px;color:var(--sub)}
+.cnt{position:absolute;top:5px;right:6px;font-size:11px;font-weight:800;color:var(--blue)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+
+.picker{margin-top:16px;border-top:1px dashed var(--line);padding-top:16px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px;font-size:13px;color:var(--sub)}
+.quick button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;font-size:13px}
+.quick button:hover{border-color:var(--orange);color:var(--orange)}
+.timebox{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px}
+.selsum{margin-top:10px;font-size:14px;color:var(--orange);font-weight:700}
+
+/* 표 */
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--sub);background:#fafafa;font-weight:700;position:sticky;top:0}
+td.num,th.num{text-align:right}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--blue-l)}
+tfoot td{font-weight:800;background:#fafafa}
+.badge{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;font-weight:700}
+.badge.s-예정{background:var(--blue-l);color:var(--blue-d);border:1px solid var(--blue-m)}
+.badge.s-완료{background:var(--blue);color:#fff}
+.badge.s-불참{background:var(--orange-l);color:var(--orange);border:1px solid var(--orange-m)}
+.empty{text-align:center;color:var(--sub);padding:30px 0}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.subtabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:700;color:var(--sub)}
+.subtabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+select.inl{padding:4px 6px;border-radius:8px;width:auto;font-size:13px}
+.memo{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+
+/* 모달/토스트 */
+.modal{position:fixed;inset:0;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .box{background:#fff;border-radius:14px;width:100%;max-width:440px;padding:20px;max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 6px}
+.modal .acts{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;z-index:60;font-size:14px;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.toast.err{background:var(--orange)}
+.loading{position:fixed;inset:0;background:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;z-index:70}
+.spin{width:38px;height:38px;border:4px solid var(--blue-m);border-top-color:var(--blue);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hint{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.5}
+
+@media (max-width:640px){
+  .day{min-height:58px;padding:4px}
+  .chip{font-size:9px;padding:1px 3px}
+  .timebox{grid-template-columns:1fr 1fr}
+  .timebox .memo-f{grid-column:1/-1}
+  .card{padding:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🦸 성공 서포터즈 어벤져스팀 근무일정 <span class="ver">v0.1</span><span id="demoBadge" class="demo hidden">데모</span></h1>
+    <div class="tabs">
+      <button id="tabStu" class="on" onclick="showTab('stu')">학생</button>
+      <button id="tabAdm" onclick="showTab('adm')">관리자</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===== 학생 ===== -->
+  <section id="stuView">
+    <div id="stuLogin" class="card login">
+      <h2>학생 로그인</h2>
+      <p>학번과 휴대폰 번호 <b>뒷 4자리</b>를 입력하세요.</p>
+      <label class="f">학번</label>
+      <input type="text" id="sid" inputmode="numeric" maxlength="10" placeholder="예: 2610017">
+      <label class="f">연락처 뒷 4자리</label>
+      <input type="password" id="p4" inputmode="numeric" maxlength="4" placeholder="●●●●">
+      <button class="btn full" onclick="stuLogin()">들어가기</button>
+    </div>
+
+    <div id="stuMain" class="hidden">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <div class="hello" id="hello"></div>
+        <button class="btn ghost sm" onclick="stuLogout()">로그아웃</button>
+      </div>
+      <div class="stats" id="stuStats"></div>
+
+      <div class="card">
+        <h2>
+          <span>📅 센터에 올 날짜 선택</span>
+          <span class="calnav">
+            <button id="sPrev" onclick="moveMonth('stu',-1)">‹</button>
+            <b id="sMonth"></b>
+            <button id="sNext" onclick="moveMonth('stu',1)">›</button>
+          </span>
+        </h2>
+        <div id="stuCal" class="cal"></div>
+        <div class="legend">
+          <span><i style="background:var(--orange-l);border:2px solid var(--orange)"></i>지금 선택한 날</span>
+          <span><i style="background:var(--blue-l);border:1px solid var(--blue-m)"></i>이미 신청한 날</span>
+          <span><i style="background:var(--off)"></i>선택 불가(주말·공휴일·지난 날)</span>
+        </div>
+
+        <div class="picker">
+          <div class="quick">
+            <span>이 달 한 번에 고르기:</span>
+            <button onclick="pickDow(1)">매주 월</button>
+            <button onclick="pickDow(2)">매주 화</button>
+            <button onclick="pickDow(3)">매주 수</button>
+            <button onclick="pickDow(4)">매주 목</button>
+            <button onclick="pickDow(5)">매주 금</button>
+            <button onclick="clearSel()">선택 지우기</button>
+          </div>
+          <div class="timebox">
+            <div><label class="f">시작 시간</label><select id="tStart"></select></div>
+            <div><label class="f">종료 시간</label><select id="tEnd"></select></div>
+            <div class="memo-f"><label class="f">메모 (선택)</label><input type="text" id="tMemo" maxlength="100" placeholder="예: 오후 수업 끝나고 바로 갈게요"></div>
+          </div>
+          <div class="selsum" id="selSum"></div>
+          <button class="btn full" id="btnAdd" onclick="stuSubmit()" disabled>날짜를 선택하세요</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🗂 내 일정</h2>
+        <div class="tblwrap"><table>
+          <thead><tr><th>날짜</th><th>시간</th><th class="num">근무시간</th><th>상태</th><th>메모</th><th></th></tr></thead>
+          <tbody id="myRows"></tbody>
+        </table></div>
+        <div class="hint">· 아직 오지 않은 '예정' 일정은 직접 취소할 수 있어요. 시간 변경은 취소 후 다시 신청하거나 센터에 말씀해 주세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 관리자 ===== -->
+  <section id="admView" class="hidden">
+    <div id="admLogin" class="card login">
+      <h2>관리자 로그인</h2>
+      <p>학생성공·상담센터 관리자 PIN을 입력하세요.</p>
+      <label class="f">PIN</label>
+      <input type="password" id="pin" placeholder="PIN" onkeydown="if(event.key==='Enter')admLogin()">
+      <button class="btn full" onclick="admLogin()">관리자 로그인</button>
+    </div>
+
+    <div id="admMain" class="hidden">
+      <div class="stats" id="admStats"></div>
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <div class="subtabs">
+          <button id="stSum" class="on" onclick="admSub('sum')">👥 학생별 집계</button>
+          <button id="stList" onclick="admSub('list')">📋 전체 일정</button>
+          <button id="stCal" onclick="admSub('cal')">📅 달력</button>
+        </div>
+        <div class="row">
+          <button class="btn sm" onclick="openEdit()">+ 일정 추가</button>
+          <button class="btn ghost sm" onclick="admLoad()">새로고침</button>
+          <button class="btn ghost sm" onclick="admLogout()">로그아웃</button>
+        </div>
+      </div>
+
+      <div id="pSum" class="card">
+        <h2><span>학생별 근무시간 집계</span><button class="btn ghost sm" onclick="csvSummary()">⬇ 엑셀(CSV)</button></h2>
+        <div class="tblwrap"><table>
+          <thead id="sumHead"></thead><tbody id="sumRows"></tbody><tfoot id="sumFoot"></tfoot>
+        </table></div>
+        <div class="hint">· <b>신청</b> = 예정+완료 일정의 합계, <b>완료</b> = 관리자가 '완료' 처리한 실제 근무시간, 불참은 시간 합계에서 빠집니다. 학생 행을 누르면 그 학생의 일정만 볼 수 있어요.</div>
+      </div>
+
+      <div id="pList" class="card hidden">
+        <h2><span>전체 일정 <small id="listCnt" style="color:var(--sub);font-weight:600"></small></span><button class="btn ghost sm" onclick="csvList()">⬇ 엑셀(CSV)</button></h2>
+        <div class="filters">
+          <select id="fStu" onchange="renderList()"></select>
+          <select id="fMonth" onchange="renderList()"></select>
+          <select id="fStatus" onchange="renderList()">
+            <option value="">전체 상태</option><option>예정</option><option>완료</option><option>불참</option>
+          </select>
+          <select id="fSort" onchange="renderList()">
+            <option value="da">날짜 오름차순</option><option value="dd">날짜 내림차순</option><option value="nm">학생 이름순</option>
+          </select>
+        </div>
+        <div class="tblwrap"><table>
+          <thead><tr><th>날짜</th><th>성명</th><th>학번</th><th>학과</th><th>시간</th><th class="num">근무시간</th><th>상태</th><th>메모</th><th></th></tr></thead>
+          <tbody id="listRows"></tbody>
+        </table></div>
+        <div class="hint">· 상태는 표에서 바로 바꿀 수 있어요. 학생이 온 날은 '완료', 오지 않은 날은 '불참'으로 바꿔 주세요.</div>
+      </div>
+
+      <div id="pCal" class="card hidden">
+        <h2>
+          <span>날짜별 근무 학생</span>
+          <span class="calnav">
+            <button id="aPrev" onclick="moveMonth('adm',-1)">‹</button>
+            <b id="aMonth"></b>
+            <button id="aNext" onclick="moveMonth('adm',1)">›</button>
+          </span>
+        </h2>
+        <div id="admCal" class="cal"></div>
+        <div class="hint">· 이름을 누르면 수정, 빈 곳을 누르면 그 날짜로 일정을 추가합니다.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeEdit()">
+  <div class="box">
+    <h3 id="mTitle">일정</h3>
+    <label class="f">학생</label><select id="mStu"></select>
+    <label class="f">날짜</label><input type="date" id="mDate">
+    <div class="row" style="gap:10px">
+      <div style="flex:1"><label class="f">시작</label><select id="mStart"></select></div>
+      <div style="flex:1"><label class="f">종료</label><select id="mEnd"></select></div>
+    </div>
+    <label class="f">상태</label>
+    <select id="mStatus"><option>예정</option><option>완료</option><option>불참</option></select>
+    <label class="f">메모</label><textarea id="mMemo" rows="2" maxlength="200"></textarea>
+    <div class="hint" id="mInfo"></div>
+    <div class="acts">
+      <button class="btn warn" id="mDel" onclick="delEntry()">삭제</button>
+      <span class="row"><button class="btn ghost" onclick="closeEdit()">닫기</button><button class="btn" onclick="saveEntry()">저장</button></span>
+    </div>
+  </div>
+</div>
+<div id="loading" class="loading hidden"><div class="spin"></div></div>
+
+<script>
+// ================= 설정 =================
+// Apps Script 웹 앱 URL을 넣으세요. 비워두면 '데모 모드'(가짜 데이터, 저장 안 됨)로 동작합니다.
+const API_URL = '';
+
+// ================= 공통 =================
+const DOW = '일월화수목금토';
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parseYmd = s => { const [a, b, c] = s.split('-').map(Number); return new Date(a, b - 1, c); };
+const fmtDate = s => s ? `${s.replace(/-/g, '.')} (${DOW[parseYmd(s).getDay()]})` : '';
+const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const hoursOf = (s, e) => Math.round((toMin(e) - toMin(s)) / 60 * 100) / 100;
+const fmtH = h => { const v = Math.round(h * 100) / 100; return (Number.isInteger(v) ? v : v.toFixed(1).replace(/\.0$/, '')) ; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const todayStr = () => ymd(new Date());
+const $ = id => document.getElementById(id);
+const TIMES = (() => { const a = []; for (let m = 8 * 60; m <= 21 * 60; m += 30) a.push(pad(Math.floor(m / 60)) + ':' + pad(m % 60)); return a; })();
+
+let CFG = { periodStart: '2026-12-08', periodEnd: '2027-03-31', holidays: [] };
+const S = { stu: null, cred: null, mine: [], sel: new Set(), stuMonth: '', pin: '', roster: [], all: [], admMonth: '', editId: null, filterStu: '' };
+
+function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+function ssSet(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} }
+
+function toast(msg, err) {
+  const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), err ? 4200 : 2600);
+}
+function loading(on) { $('loading').classList.toggle('hidden', !on); }
+
+async function api(action, payload) {
+  loading(true);
+  try {
+    if (!API_URL) return await mockApi(action, payload || {});
+    const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, payload)) });
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error || '오류가 발생했습니다.');
+    return j;
+  } finally { loading(false); }
+}
+
+function isWorkday(d) {
+  if (d < CFG.periodStart || d > CFG.periodEnd) return false;
+  const w = parseYmd(d).getDay();
+  return w >= 1 && w <= 5 && !CFG.holidays.includes(d);
+}
+function monthKey(d) { return d.slice(0, 7); }
+function monthsInPeriod() {
+  const out = []; let d = parseYmd(CFG.periodStart.slice(0, 7) + '-01'); const end = CFG.periodEnd.slice(0, 7);
+  while (ymd(d).slice(0, 7) <= end) { out.push(ymd(d).slice(0, 7)); d = new Date(d.getFullYear(), d.getMonth() + 1, 1); }
+  return out;
+}
+function monthLabel(k) { return `${k.slice(0, 4)}년 ${Number(k.slice(5))}월`; }
+function fillTimes(sel, val) { sel.innerHTML = TIMES.map(t => `<option ${t === val ? 'selected' : ''}>${t}</option>`).join(''); }
+
+function showTab(t) {
+  $('tabStu').classList.toggle('on', t === 'stu'); $('tabAdm').classList.toggle('on', t === 'adm');
+  $('stuView').classList.toggle('hidden', t !== 'stu'); $('admView').classList.toggle('hidden', t !== 'adm');
+}
+
+// 달력 그리기 (cellFn(dateStr) → {cls, html, onclick})
+function drawCal(el, key, cellFn) {
+  const [y, m] = key.split('-').map(Number);
+  const first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate();
+  let h = ['일', '월', '화', '수', '목', '금', '토'].map((d, i) => `<div class="h ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</div>`).join('');
+  for (let i = 0; i < first.getDay(); i++) h += '<div class="day blank"></div>';
+  for (let d = 1; d <= days; d++) {
+    const ds = `${y}-${pad(m)}-${pad(d)}`; const c = cellFn(ds);
+    h += `<div class="day ${c.cls || ''} ${ds === todayStr() ? 'today' : ''}" data-d="${ds}"><span class="n">${d}</span>${c.html || ''}</div>`;
+  }
+  el.innerHTML = h;
+}
+
+function moveMonth(who, step) {
+  const ms = monthsInPeriod(); const k = who === 'stu' ? 'stuMonth' : 'admMonth';
+  const i = Math.min(ms.length - 1, Math.max(0, ms.indexOf(S[k]) + step)); S[k] = ms[i];
+  who === 'stu' ? renderStuCal() : renderAdmCal();
+}
+function navState(prev, next, label, key) {
+  const ms = monthsInPeriod(); $(label).textContent = monthLabel(key);
+  $(prev).disabled = ms.indexOf(key) <= 0; $(next).disabled = ms.indexOf(key) >= ms.length - 1;
+}
+function initialMonth() {
+  const ms = monthsInPeriod(); const t = todayStr().slice(0, 7);
+  return ms.includes(t) ? t : (t < ms[0] ? ms[0] : ms[ms.length - 1]);
+}
+
+// ================= 학생 =================
+async function stuLogin(auto) {
+  const sid = auto ? auto.sid : $('sid').value.trim(); const phone4 = auto ? auto.phone4 : $('p4').value.trim();
+  if (!sid || !/^\d{4}$/.test(phone4)) { if (!auto) toast('학번과 연락처 뒷 4자리를 정확히 입력하세요.', true); return; }
+  try {
+    const r = await api('studentLogin', { sid, phone4 });
+    S.stu = r.student; S.cred = { sid, phone4 }; ssSet('avg_stu', JSON.stringify(S.cred));
+    $('stuLogin').classList.add('hidden'); $('stuMain').classList.remove('hidden');
+    $('hello').innerHTML = `${esc(S.stu.성명)} 님 반가워요 👋<small>${esc(S.stu.학과)} ${esc(S.stu.학년)} · ${esc(S.stu.학번)}</small>`;
+    S.stuMonth = initialMonth(); S.sel.clear();
+    await loadMine();
+  } catch (e) { ssSet('avg_stu', null); if (!auto) toast(e.message, true); }
+}
+function stuLogout() {
+  S.stu = null; S.cred = null; S.mine = []; S.sel.clear(); ssSet('avg_stu', null);
+  $('p4').value = ''; $('stuMain').classList.add('hidden'); $('stuLogin').classList.remove('hidden');
+}
+async function loadMine() {
+  const r = await api('myList', S.cred); S.mine = r.entries.sort((a, b) => a.날짜.localeCompare(b.날짜)); renderStu();
+}
+function canPick(d) { return isWorkday(d) && d >= todayStr() && !S.mine.some(e => e.날짜 === d); }
+
+function renderStu() { renderStuStats(); renderStuCal(); renderMine(); renderSelSum(); }
+
+function renderStuStats() {
+  const act = S.mine.filter(e => e.상태 !== '불참');
+  const tot = act.reduce((s, e) => s + e.시간, 0);
+  const done = S.mine.filter(e => e.상태 === '완료').reduce((s, e) => s + e.시간, 0);
+  const up = S.mine.filter(e => e.상태 === '예정' && e.날짜 >= todayStr()).length;
+  $('stuStats').innerHTML = `
+    <div class="stat"><div class="k">신청한 날</div><div class="v">${act.length}<small>일</small></div></div>
+    <div class="stat"><div class="k">신청 시간 합계</div><div class="v">${fmtH(tot)}<small>시간</small></div></div>
+    <div class="stat"><div class="k">근무 완료 시간</div><div class="v">${fmtH(done)}<small>시간</small></div></div>
+    <div class="stat"><div class="k">남은 일정</div><div class="v">${up}<small>일</small></div></div>`;
+}
+
+function renderStuCal() {
+  navState('sPrev', 'sNext', 'sMonth', S.stuMonth);
+  drawCal($('stuCal'), S.stuMonth, d => {
+    const mine = S.mine.find(e => e.날짜 === d);
+    if (mine) return { cls: 'mine', html: `<span class="chip s-${esc(mine.상태)}">${mine.시작}~${mine.종료}</span>` };
+    if (CFG.holidays.includes(d)) return { cls: 'off', html: '<span class="tag">공휴일</span>' };
+    if (!isWorkday(d) || d < todayStr()) return { cls: 'off' };
+    return { cls: S.sel.has(d) ? 'sel' : '' };
+  });
+  $('stuCal').querySelectorAll('.day[data-d]').forEach(el => el.onclick = () => {
+    const d = el.dataset.d;
+    if (S.mine.some(e => e.날짜 === d)) { toast('이미 신청한 날짜예요. 아래 \'내 일정\'에서 확인·취소할 수 있어요.'); return; }
+    if (!canPick(d)) return;
+    S.sel.has(d) ? S.sel.delete(d) : S.sel.add(d); renderStuCal(); renderSelSum();
+  });
+}
+
+function pickDow(w) {
+  const [y, m] = S.stuMonth.split('-').map(Number); const days = new Date(y, m, 0).getDate(); let n = 0;
+  for (let d = 1; d <= days; d++) { const ds = `${y}-${pad(m)}-${pad(d)}`; if (parseYmd(ds).getDay() === w && canPick(ds)) { S.sel.add(ds); n++; } }
+  if (!n) toast('이 달에 선택할 수 있는 ' + DOW[w] + '요일이 없어요.');
+  renderStuCal(); renderSelSum();
+}
+function clearSel() { S.sel.clear(); renderStuCal(); renderSelSum(); }
+
+function renderSelSum() {
+  const n = S.sel.size, s = $('tStart').value, e = $('tEnd').value; const h = toMin(e) > toMin(s) ? hoursOf(s, e) : 0;
+  const btn = $('btnAdd');
+  if (!n) { $('selSum').textContent = ''; btn.disabled = true; btn.textContent = '달력에서 날짜를 선택하세요'; return; }
+  const list = [...S.sel].sort().map(d => `${Number(d.slice(5, 7))}/${Number(d.slice(8))}(${DOW[parseYmd(d).getDay()]})`).join(', ');
+  $('selSum').textContent = h ? `선택: ${list} → 하루 ${fmtH(h)}시간 × ${n}일 = ${fmtH(h * n)}시간` : '종료 시간은 시작 시간보다 늦어야 해요.';
+  btn.disabled = !h; btn.textContent = `선택한 ${n}일 신청하기`;
+}
+
+async function stuSubmit() {
+  const dates = [...S.sel].sort(); const start = $('tStart').value, end = $('tEnd').value;
+  if (!dates.length) return; if (toMin(end) <= toMin(start)) { toast('종료 시간은 시작 시간보다 늦어야 해요.', true); return; }
+  try {
+    const r = await api('addEntries', Object.assign({ dates, start, end, memo: $('tMemo').value.trim() }, S.cred));
+    toast(`${r.added}일 신청했어요! 🙌`); S.sel.clear(); $('tMemo').value = ''; await loadMine();
+  } catch (e) { toast(e.message, true); }
+}
+
+function renderMine() {
+  const tb = $('myRows');
+  if (!S.mine.length) { tb.innerHTML = '<tr><td colspan="6" class="empty">아직 신청한 일정이 없어요. 위 달력에서 날짜를 골라 주세요.</td></tr>'; return; }
+  const today = todayStr();
+  tb.innerHTML = S.mine.map(e => `<tr>
+    <td>${fmtDate(e.날짜)}</td><td>${e.시작} ~ ${e.종료}</td><td class="num">${fmtH(e.시간)}시간</td>
+    <td><span class="badge s-${esc(e.상태)}">${esc(e.상태)}</span></td><td class="memo" title="${esc(e.메모)}">${esc(e.메모)}</td>
+    <td>${e.상태 === '예정' && e.날짜 >= today ? `<button class="btn warn sm" onclick="stuCancel('${esc(e.id)}','${e.날짜}')">취소</button>` : ''}</td></tr>`).join('');
+}
+
+async function stuCancel(id, d) {
+  if (!confirm(fmtDate(d) + ' 일정을 취소할까요?')) return;
+  try { await api('deleteMine', Object.assign({ id }, S.cred)); toast('취소했어요.'); await loadMine(); } catch (e) { toast(e.message, true); }
+}
+
+// ================= 관리자 =================
+async function admLogin(auto) {
+  const pin = auto || $('pin').value.trim(); if (!pin) return;
+  try {
+    await api('adminLogin', { pin }); S.pin = pin; ssSet('avg_pin', pin);
+    $('admLogin').classList.add('hidden'); $('admMain').classList.remove('hidden');
+    S.admMonth = initialMonth(); await admLoad();
+  } catch (e) { ssSet('avg_pin', null); if (!auto) toast(e.message, true); }
+}
+function admLogout() { S.pin = ''; ssSet('avg_pin', null); $('pin').value = ''; $('admMain').classList.add('hidden'); $('admLogin').classList.remove('hidden'); }
+
+async function admLoad() {
+  try {
+    const r = await api('adminList', { pin: S.pin }); S.roster = r.roster; S.all = r.entries;
+    $('fStu').innerHTML = '<option value="">전체 학생</option>' + S.roster.map(s => `<option value="${esc(s.학번)}">${esc(s.성명)} (${esc(s.학번)})</option>`).join('');
+    $('fStu').value = S.filterStu;
+    $('fMonth').innerHTML = '<option value="">전체 기간</option>' + monthsInPeriod().map(k => `<option value="${k}">${monthLabel(k)}</option>`).join('');
+    $('mStu').innerHTML = S.roster.map(s => `<option value="${esc(s.학번)}">${esc(s.성명)} · ${esc(s.학과)} ${esc(s.학년)}</option>`).join('');
+    renderAdm();
+  } catch (e) { toast(e.message, true); }
+}
+function renderAdm() { renderAdmStats(); renderSummary(); renderList(); renderAdmCal(); }
+
+function admSub(t) {
+  ['sum', 'list', 'cal'].forEach(k => {
+    $('p' + k[0].toUpperCase() + k.slice(1)).classList.toggle('hidden', k !== t);
+    $('st' + k[0].toUpperCase() + k.slice(1)).classList.toggle('on', k === t);
+  });
+}
+
+function renderAdmStats() {
+  const act = S.all.filter(e => e.상태 !== '불참');
+  const td = todayStr(); const todays = S.all.filter(e => e.날짜 === td && e.상태 !== '불참');
+  const joined = new Set(act.map(e => e.학번)).size;
+  $('admStats').innerHTML = `
+    <div class="stat"><div class="k">참여 학생</div><div class="v">${joined}<small>/ ${S.roster.length}명</small></div></div>
+    <div class="stat"><div class="k">전체 신청 시간</div><div class="v">${fmtH(act.reduce((s, e) => s + e.시간, 0))}<small>시간</small></div></div>
+    <div class="stat"><div class="k">근무 완료 시간</div><div class="v">${fmtH(S.all.filter(e => e.상태 === '완료').reduce((s, e) => s + e.시간, 0))}<small>시간</small></div></div>
+    <div class="stat"><div class="k">오늘 오는 학생</div><div class="v">${todays.length}<small>명</small></div><div class="hint" style="margin:2px 0 0">${todays.map(e => esc(e.성명)).join(', ') || '-'}</div></div>`;
+}
+
+function summaryData() {
+  const ms = monthsInPeriod();
+  return S.roster.map(s => {
+    const es = S.all.filter(e => e.학번 === s.학번); const act = es.filter(e => e.상태 !== '불참');
+    const o = { s, days: act.length, plan: act.reduce((a, e) => a + e.시간, 0), done: es.filter(e => e.상태 === '완료').reduce((a, e) => a + e.시간, 0), absent: es.filter(e => e.상태 === '불참').length, months: {} };
+    ms.forEach(k => o.months[k] = act.filter(e => monthKey(e.날짜) === k).reduce((a, e) => a + e.시간, 0));
+    return o;
+  });
+}
+function renderSummary() {
+  const ms = monthsInPeriod(); const data = summaryData();
+  $('sumHead').innerHTML = `<tr><th>연번</th><th>성명</th><th>학번</th><th>학과</th><th>학년</th><th>연락처</th><th class="num">신청일수</th>${ms.map(k => `<th class="num">${Number(k.slice(5))}월</th>`).join('')}<th class="num">신청 시간</th><th class="num">완료 시간</th><th class="num">불참</th></tr>`;
+  $('sumRows').innerHTML = data.map(o => `<tr class="click" onclick="goStudent('${esc(o.s.학번)}')">
+    <td>${esc(o.s.연번)}</td><td><b>${esc(o.s.성명)}</b></td><td>${esc(o.s.학번)}</td><td>${esc(o.s.학과)}</td><td>${esc(o.s.학년)}</td><td>${esc(o.s.연락처)}</td>
+    <td class="num">${o.days}</td>${ms.map(k => `<td class="num">${o.months[k] ? fmtH(o.months[k]) : '-'}</td>`).join('')}
+    <td class="num"><b>${fmtH(o.plan)}</b></td><td class="num" style="color:var(--blue-d)"><b>${fmtH(o.done)}</b></td><td class="num" style="color:var(--orange)">${o.absent || '-'}</td></tr>`).join('');
+  const sum = f => data.reduce((a, o) => a + f(o), 0);
+  $('sumFoot').innerHTML = `<tr><td colspan="6">합계 (${data.length}명)</td><td class="num">${sum(o => o.days)}</td>${ms.map(k => `<td class="num">${fmtH(sum(o => o.months[k]))}</td>`).join('')}<td class="num">${fmtH(sum(o => o.plan))}</td><td class="num">${fmtH(sum(o => o.done))}</td><td class="num">${sum(o => o.absent)}</td></tr>`;
+}
+function goStudent(sid) { S.filterStu = sid; $('fStu').value = sid; admSub('list'); renderList(); }
+
+function filtered() {
+  S.filterStu = $('fStu').value; const m = $('fMonth').value, st = $('fStatus').value, so = $('fSort').value;
+  let a = S.all.filter(e => (!S.filterStu || e.학번 === S.filterStu) && (!m || monthKey(e.날짜) === m) && (!st || e.상태 === st));
+  a.sort((x, y) => so === 'dd' ? y.날짜.localeCompare(x.날짜) || x.성명.localeCompare(y.성명)
+    : so === 'nm' ? x.성명.localeCompare(y.성명) || x.날짜.localeCompare(y.날짜)
+    : x.날짜.localeCompare(y.날짜) || x.시작.localeCompare(y.시작));
+  return a;
+}
+function renderList() {
+  const a = filtered(); const h = a.filter(e => e.상태 !== '불참').reduce((s, e) => s + e.시간, 0);
+  $('listCnt').textContent = `${a.length}건 · ${fmtH(h)}시간`;
+  $('listRows').innerHTML = a.length ? a.map(e => `<tr>
+    <td>${fmtDate(e.날짜)}</td><td><b>${esc(e.성명)}</b></td><td>${esc(e.학번)}</td><td>${esc(e.학과)}</td>
+    <td>${e.시작} ~ ${e.종료}</td><td class="num">${fmtH(e.시간)}</td>
+    <td><select class="inl" onchange="quickStatus('${esc(e.id)}',this.value)">${['예정', '완료', '불참'].map(s => `<option ${s === e.상태 ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+    <td class="memo" title="${esc(e.메모)}">${esc(e.메모)}</td>
+    <td><button class="btn ghost sm" onclick="openEdit('${esc(e.id)}')">수정</button> <button class="btn warn sm" onclick="delEntry('${esc(e.id)}')">삭제</button></td></tr>`).join('')
+    : '<tr><td colspan="9" class="empty">조건에 맞는 일정이 없습니다.</td></tr>';
+}
+
+function renderAdmCal() {
+  navState('aPrev', 'aNext', 'aMonth', S.admMonth);
+  drawCal($('admCal'), S.admMonth, d => {
+    const es = S.all.filter(e => e.날짜 === d).sort((a, b) => a.시작.localeCompare(b.시작));
+    const off = !isWorkday(d);
+    const chips = es.slice(0, 4).map(e => `<span class="chip click s-${esc(e.상태)}" data-id="${esc(e.id)}" title="${esc(e.성명)} ${e.시작}~${e.종료} (${esc(e.상태)})">${esc(e.성명)} ${e.시작.replace(':00', '')}~${e.종료.replace(':00', '')}</span>`).join('');
+    const more = es.length > 4 ? `<span class="more">+${es.length - 4}명</span>` : '';
+    const cnt = es.length ? `<span class="cnt">${es.filter(e => e.상태 !== '불참').length}명</span>` : '';
+    const tag = CFG.holidays.includes(d) ? '<span class="tag">공휴일</span>' : '';
+    return { cls: off && !es.length ? 'off' : '', html: cnt + tag + chips + more };
+  });
+  $('admCal').querySelectorAll('.day[data-d]').forEach(el => el.onclick = ev => {
+    const chip = ev.target.closest('.chip'); if (chip) { openEdit(chip.dataset.id); return; }
+    const d = el.dataset.d; const es = S.all.filter(e => e.날짜 === d);
+    if (es.length > 4) { S.filterStu = ''; $('fStu').value = ''; $('fMonth').value = monthKey(d); admSub('list'); renderList(); return; }
+    openEdit(null, d);
+  });
+}
+
+async function quickStatus(id, v) {
+  const e = S.all.find(x => x.id === id); if (!e) return;
+  try { await api('adminSave', { pin: S.pin, entry: Object.assign({}, e, { 상태: v }) }); toast(`${e.성명} · ${fmtDate(e.날짜)} → ${v}`); await admLoad(); }
+  catch (err) { toast(err.message, true); await admLoad(); }
+}
+
+function openEdit(id, date) {
+  const e = id ? S.all.find(x => x.id === id) : null; S.editId = e ? e.id : null;
+  $('mTitle').textContent = e ? '일정 수정' : '일정 추가';
+  $('mStu').value = e ? e.학번 : (S.filterStu || (S.roster[0] && S.roster[0].학번) || '');
+  $('mDate').value = e ? e.날짜 : (date || todayStr());
+  fillTimes($('mStart'), e ? e.시작 : '09:00'); fillTimes($('mEnd'), e ? e.종료 : '17:00');
+  $('mStatus').value = e ? e.상태 : '예정'; $('mMemo').value = e ? e.메모 : '';
+  $('mInfo').textContent = e ? `등록: ${e.등록자 || '-'} ${e.등록일시 || ''} · 최종 수정: ${e.수정일시 || '-'}` : '관리자가 추가하는 일정은 주말·공휴일도 입력할 수 있습니다.';
+  $('mDel').classList.toggle('hidden', !e); $('modal').classList.remove('hidden');
+}
+function closeEdit() { $('modal').classList.add('hidden'); }
+
+async function saveEntry() {
+  const entry = { id: S.editId || '', 학번: $('mStu').value, 날짜: $('mDate').value, 시작: $('mStart').value, 종료: $('mEnd').value, 상태: $('mStatus').value, 메모: $('mMemo').value.trim() };
+  if (!entry.날짜) { toast('날짜를 입력하세요.', true); return; }
+  if (toMin(entry.종료) <= toMin(entry.시작)) { toast('종료 시간은 시작 시간보다 늦어야 합니다.', true); return; }
+  try { await api('adminSave', { pin: S.pin, entry }); closeEdit(); toast('저장했습니다.'); await admLoad(); } catch (e) { toast(e.message, true); }
+}
+async function delEntry(id) {
+  id = id || S.editId; const e = S.all.find(x => x.id === id); if (!e) return;
+  if (!confirm(`${e.성명} · ${fmtDate(e.날짜)} ${e.시작}~${e.종료} 일정을 삭제할까요?`)) return;
+  try { await api('adminDelete', { pin: S.pin, id }); closeEdit(); toast('삭제했습니다.'); await admLoad(); } catch (err) { toast(err.message, true); }
+}
+
+// CSV(엑셀) 다운로드
+function downloadCsv(name, rows) {
+  const csv = '﻿' + rows.map(r => r.map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+function csvSummary() {
+  const ms = monthsInPeriod();
+  const rows = [['연번', '성명', '학번', '학과', '학년', '연락처', '신청일수', ...ms.map(k => monthLabel(k) + '(시간)'), '신청시간', '완료시간', '불참횟수']];
+  summaryData().forEach(o => rows.push([o.s.연번, o.s.성명, o.s.학번, o.s.학과, o.s.학년, o.s.연락처, o.days, ...ms.map(k => fmtH(o.months[k])), fmtH(o.plan), fmtH(o.done), o.absent]));
+  downloadCsv(`어벤져스팀_학생별집계_${todayStr()}.csv`, rows);
+}
+function csvList() {
+  const rows = [['날짜', '요일', '성명', '학번', '학과', '학년', '시작', '종료', '근무시간', '상태', '메모', '등록자', '등록일시', '수정일시']];
+  filtered().forEach(e => rows.push([e.날짜, DOW[parseYmd(e.날짜).getDay()], e.성명, e.학번, e.학과, e.학년, e.시작, e.종료, e.시간, e.상태, e.메모, e.등록자, e.등록일시, e.수정일시]));
+  downloadCsv(`어벤져스팀_일정_${todayStr()}.csv`, rows);
+}
+
+// ================= 데모 모드 (API_URL이 비어 있을 때만) =================
+const DEMO = {
+  pin: '0000', holidays: ['2026-12-25', '2027-01-01', '2027-02-05', '2027-02-08', '2027-03-01'],
+  roster: [['1', '1111111', '데모학생A', '유아교육과', '1학년', '010-0000-1234'], ['2', '2222222', '데모학생B', '치위생과', '2학년', '010-0000-1234'], ['3', '3333333', '데모학생C', '해외서비스경영전공', '1학년', '010-0000-1234']]
+    .map(r => ({ 연번: r[0], 학번: r[1], 성명: r[2], 학과: r[3], 학년: r[4], 연락처: r[5] })),
+  entries: [], seq: 1
+};
+(function seedDemo() {
+  const add = (sid, d, s, e, st) => { const r = DEMO.roster.find(x => x.학번 === sid); DEMO.entries.push({ id: 'D' + (DEMO.seq++), 학번: sid, 성명: r.성명, 학과: r.학과, 학년: r.학년, 날짜: d, 시작: s, 종료: e, 시간: hoursOf(s, e), 상태: st, 메모: '', 등록자: '학생', 등록일시: '', 수정일시: '' }); };
+  add('1111111', '2026-12-08', '09:00', '17:00', '완료'); add('2222222', '2026-12-08', '13:00', '17:00', '완료');
+  add('1111111', '2026-12-15', '10:00', '16:00', '예정'); add('3333333', '2026-12-15', '09:00', '12:00', '예정');
+  add('2222222', '2026-12-17', '09:00', '17:00', '예정'); add('3333333', '2027-01-05', '13:00', '18:00', '예정');
+})();
+async function mockApi(a, p) {
+  await new Promise(r => setTimeout(r, 150));
+  const auth = () => { const s = DEMO.roster.find(r => r.학번 === String(p.sid)); if (!s || s.연락처.slice(-4) !== p.phone4) throw new Error('학번 또는 연락처 뒷자리가 맞지 않습니다. (데모: 1111111 / 1234)'); return s; };
+  const adm = () => { if (p.pin !== DEMO.pin) throw new Error('관리자 PIN이 올바르지 않습니다. (데모 PIN: 0000)'); };
+  const clone = x => JSON.parse(JSON.stringify(x));
+  switch (a) {
+    case 'config': return { periodStart: '2026-12-08', periodEnd: '2027-03-31', holidays: DEMO.holidays };
+    case 'studentLogin': { const s = auth(); return { student: { 학번: s.학번, 성명: s.성명, 학과: s.학과, 학년: s.학년 } }; }
+    case 'myList': { const s = auth(); return { entries: clone(DEMO.entries.filter(e => e.학번 === s.학번)) }; }
+    case 'addEntries': {
+      const s = auth(); const dup = p.dates.filter(d => DEMO.entries.some(e => e.학번 === s.학번 && e.날짜 === d));
+      if (dup.length) throw new Error('이미 신청한 날짜입니다: ' + dup.join(', '));
+      p.dates.forEach(d => DEMO.entries.push({ id: 'D' + (DEMO.seq++), 학번: s.학번, 성명: s.성명, 학과: s.학과, 학년: s.학년, 날짜: d, 시작: p.start, 종료: p.end, 시간: hoursOf(p.start, p.end), 상태: '예정', 메모: p.memo, 등록자: '학생', 등록일시: '', 수정일시: '' }));
+      return { added: p.dates.length };
+    }
+    case 'deleteMine': { const s = auth(); DEMO.entries = DEMO.entries.filter(e => !(e.id === p.id && e.학번 === s.학번)); return {}; }
+    case 'adminLogin': adm(); return {};
+    case 'adminList': adm(); return { roster: clone(DEMO.roster), entries: clone(DEMO.entries) };
+    case 'adminSave': {
+      adm(); const x = p.entry; const s = DEMO.roster.find(r => r.학번 === x.학번);
+      if (DEMO.entries.some(e => e.학번 === x.학번 && e.날짜 === x.날짜 && e.id !== x.id)) throw new Error(s.성명 + ' 학생은 ' + x.날짜 + '에 이미 일정이 있습니다.');
+      const o = { 학번: s.학번, 성명: s.성명, 학과: s.학과, 학년: s.학년, 날짜: x.날짜, 시작: x.시작, 종료: x.종료, 시간: hoursOf(x.시작, x.종료), 상태: x.상태, 메모: x.메모 };
+      if (x.id) Object.assign(DEMO.entries.find(e => e.id === x.id), o); else DEMO.entries.push(Object.assign({ id: 'D' + (DEMO.seq++), 등록자: '관리자' }, o));
+      return {};
+    }
+    case 'adminDelete': adm(); DEMO.entries = DEMO.entries.filter(e => e.id !== p.id); return {};
+  }
+  throw new Error('unknown');
+}
+
+// ================= 시작 =================
+(async function init() {
+  if (!API_URL) $('demoBadge').classList.remove('hidden');
+  fillTimes($('tStart'), '09:00'); fillTimes($('tEnd'), '17:00');
+  $('tStart').onchange = $('tEnd').onchange = renderSelSum;
+  $('p4').addEventListener('keydown', e => { if (e.key === 'Enter') stuLogin(); });
+  try { CFG = await api('config'); } catch (e) { toast('서버 연결에 실패했습니다: ' + e.message, true); }
+  const sc = ssGet('avg_stu'); if (sc) { try { await stuLogin(JSON.parse(sc)); } catch (e) {} }
+  const pin = ssGet('avg_pin'); if (pin) await admLogin(pin);
+})();
+</script>
+</body>
+</html>
