@@ -50,6 +50,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue-m);border-c
 .calnav{display:flex;align-items:center;gap:8px}
 .calnav b{min-width:110px;text-align:center;font-size:16px}
 .calnav button{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:16px}
+.calnav button.btn{width:auto;height:34px;padding:0 12px}
 .calnav button:disabled{opacity:.3;cursor:default}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .cal .h{text-align:center;font-size:12px;font-weight:700;color:var(--sub);padding:4px 0}
@@ -62,7 +63,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue-m);border-c
 .day.off:hover{border-color:var(--line)}
 .day .tag{font-size:10px;color:#9ca3af}
 .day.sel{background:var(--orange-l);border:2px solid var(--orange)}
-.day.sel::after{content:"?";position:absolute;top:4px;right:6px;color:var(--orange);font-weight:900}
+.day.sel::after{content:"\2713 ";position:absolute;top:4px;right:6px;color:var(--orange);font-weight:900}
 .day.mine{background:var(--blue-l);border-color:var(--blue-m)}
 .day.today .n{background:var(--ink);color:#fff;border-radius:999px;padding:0 6px;align-self:flex-start}
 .chip{font-size:11px;border-radius:6px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--blue);color:#fff;font-weight:600}
@@ -154,7 +155,7 @@ select.inl{padding:4px 6px;border-radius:8px;width:auto;font-size:13px}
 <body>
 <header>
   <div class="wrap">
-    <h1>?? 성공 서포터즈 어벤져스팀 근무일정 <span class="ver">v0.3</span><span id="demoBadge" class="demo hidden">데모</span></h1>
+    <h1>&#x1F9B8; 성공 서포터즈 어벤져스팀 근무일정 <span class="ver">v0.3.1</span><span id="demoBadge" class="demo hidden">데모</span></h1>
     <div class="tabs">
       <button id="tabStu" class="on" onclick="showTab('stu')">학생</button>
       <button id="tabAdm" onclick="showTab('adm')">관리자</button>
@@ -171,7 +172,7 @@ select.inl{padding:4px 6px;border-radius:8px;width:auto;font-size:13px}
       <label class="f">학번</label>
       <input type="text" id="sid" inputmode="numeric" maxlength="10" placeholder="예: 2610017">
       <label class="f">연락처 뒷 4자리</label>
-      <input type="password" id="p4" inputmode="numeric" maxlength="4" placeholder="●●●●">
+      <input type="password" id="p4" inputmode="numeric" maxlength="4" placeholder="&#x25CF;&#x25CF;&#x25CF;&#x25CF;">
       <button class="btn full" onclick="stuLogin()">들어가기</button>
     </div>
 
@@ -184,18 +185,18 @@ select.inl{padding:4px 6px;border-radius:8px;width:auto;font-size:13px}
 
       <div class="card">
         <h2>
-          <span>?? 센터에 올 날짜 선택</span>
+          <span>&#x1F4C5; 센터에 올 날짜 선택</span>
           <span class="calnav">
-            <button id="sPrev" onclick="moveMonth('stu',-1)">?</button>
+            <button id="sPrev" onclick="moveMonth('stu',-1)">&#x2039;</button>
             <b id="sMonth"></b>
-            <button id="sNext" onclick="moveMonth('stu',1)">?</button>
+            <button id="sNext" onclick="moveMonth('stu',1)">&#x203A;</button>
           </span>
         </h2>
         <div id="stuCal" class="cal"></div>
         <div class="legend">
           <span><i style="background:var(--orange-l);border:2px solid var(--orange)"></i>지금 선택한 날</span>
           <span><i style="background:var(--blue-l);border:1px solid var(--blue-m)"></i>이미 신청한 날</span>
-          <span><i style="background:var(--off)"></i>선택 불가(주말·공휴일·지난 날)</span>
+          <span><i style="background:var(--off)"></i>선택 불가(주말&#xB7;공휴일&#xB7;지난 날)</span>
         </div>
 
         <div class="picker">
@@ -219,12 +220,12 @@ select.inl{padding:4px 6px;border-radius:8px;width:auto;font-size:13px}
       </div>
 
       <div class="card">
-        <h2>?? 내 일정</h2>
+        <h2>&#x1F5C2; 내 일정</h2>
         <div class="tblwrap"><table>
           <thead><tr><th>날짜</th><th>시간</th><th class="num">근무시간</th><th>상태</th><th>메모</th><th></th></tr></thead>
           <tbody id="myRows"></tbody>
         </table></div>
-        <div class="hint">· 아직 오지 않은 '예정' 일정은 직접 취소할 수 있어요. 시간 변경은 취소 후 다시 신청하거나 센터에 말씀해 주세요.</div>
+        <div class="hint">&#xB7; 아직 오지 않은 '예정' 일정은 직접 취소할 수 있어요. 시간 변경은 취소 후 다시 신청하거나 센터에 말씀해 주세요.</div>
       </div>
     </div>
   </section>
@@ -233,7 +234,7 @@ select.inl{padding:4px 6px;border-radius:8px;width:auto;font-size:13px}
   <section id="admView" class="hidden">
     <div id="admLogin" class="card login">
       <h2>관리자 로그인</h2>
-      <p>학생성공·상담센터 관리자 PIN을 입력하세요.</p>
+      <p>학생성공&#xB7;상담센터 관리자 PIN을 입력하세요.</p>
       <label class="f">PIN</label>
       <input type="password" id="pin" placeholder="PIN" onkeydown="if(event.key==='Enter')admLogin()">
       <button class="btn full" onclick="admLogin()">관리자 로그인</button>
@@ -243,10 +244,10 @@ select.inl{padding:4px 6px;border-radius:8px;width:auto;font-size:13px}
       <div class="stats" id="admStats"></div>
       <div class="row" style="justify-content:space-between;margin-bottom:12px">
         <div class="subtabs">
-          <button id="stChk" class="on" onclick="admSub('chk')">? 근무 체크</button>
-          <button id="stSum" onclick="admSub('sum')">?? 학생별 집계</button>
-          <button id="stList" onclick="admSub('list')">?? 전체 일정</button>
-          <button id="stCal" onclick="admSub('cal')">?? 달력</button>
+          <button id="stChk" class="on" onclick="admSub('chk')">&#x2705; 근무 체크</button>
+          <button id="stSum" onclick="admSub('sum')">&#x1F465; 학생별 집계</button>
+          <button id="stList" onclick="admSub('list')">&#x1F4CB; 전체 일정</button>
+          <button id="stCal" onclick="admSub('cal')">&#x1F4C5; 달력</button>
         </div>
         <div class="row">
           <button class="btn sm" onclick="openEdit()">+ 일정 추가</button>
@@ -259,15 +260,15 @@ select.inl{padding:4px 6px;border-radius:8px;width:auto;font-size:13px}
         <h2>
           <span>근무 체크 <small id="chkDow" style="color:var(--sub);font-weight:600"></small></span>
           <span class="calnav">
-            <button onclick="chkMove(-1)" title="이전 날">?</button>
+            <button onclick="chkMove(-1)" title="이전 날">&#x2039;</button>
             <input type="date" id="cDate" style="width:auto;padding:6px 10px" onchange="setChkDate(this.value)">
-            <button onclick="chkMove(1)" title="다음 날">?</button>
+            <button onclick="chkMove(1)" title="다음 날">&#x203A;</button>
             <button class="btn ghost sm" onclick="setChkDate(todayStr())">오늘</button>
           </span>
         </h2>
         <div class="ckbar">
-          <button class="btn sm" onclick="chkAll('완료')">? 모두 완료</button>
-          <button class="btn warn sm" onclick="chkAll('불참')">? 모두 불참</button>
+          <button class="btn sm" onclick="chkAll('완료')">&#x2713; 모두 완료</button>
+          <button class="btn warn sm" onclick="chkAll('불참')">&#x2715; 모두 불참</button>
           <button class="btn ghost sm" onclick="chkReset()">되돌리기</button>
           <span class="sum" id="chkSum"></span>
         </div>
@@ -278,19 +279,19 @@ select.inl{padding:4px 6px;border-radius:8px;width:auto;font-size:13px}
           <button class="btn ghost sm" onclick="chkWalkin()">+ 완료로 추가</button>
         </div>
         <button class="btn full" id="chkSaveBtn" onclick="chkSave()" disabled>변경사항 없음</button>
-        <div class="hint">· 체크 칸이나 이름을 누르면 <b>예정 → 완료 → 불참</b> 순서로 바뀝니다. '모두 완료'를 누른 뒤 안 온 학생만 불참으로 바꾸면 빠릅니다.<br>· 일찍 가거나 늦게 온 학생은 시간을 바꿔 주세요. 바꾼 시간으로 근무시간이 다시 계산됩니다. 마지막에 <b>저장</b>을 눌러야 반영됩니다.</div>
+        <div class="hint">&#xB7; 체크 칸이나 이름을 누르면 <b>예정 &#x2192; 완료 &#x2192; 불참</b> 순서로 바뀝니다. '모두 완료'를 누른 뒤 안 온 학생만 불참으로 바꾸면 빠릅니다.<br>&#xB7; 일찍 가거나 늦게 온 학생은 시간을 바꿔 주세요. 바꾼 시간으로 근무시간이 다시 계산됩니다. 마지막에 <b>저장</b>을 눌러야 반영됩니다.</div>
       </div>
 
       <div id="pSum" class="card hidden">
-        <h2><span>학생별 근무시간 집계</span><button class="btn ghost sm" onclick="csvSummary()">? 엑셀(CSV)</button></h2>
+        <h2><span>학생별 근무시간 집계</span><button class="btn ghost sm" onclick="csvSummary()">&#x2B07; 엑셀(CSV)</button></h2>
         <div class="tblwrap"><table>
           <thead id="sumHead"></thead><tbody id="sumRows"></tbody><tfoot id="sumFoot"></tfoot>
         </table></div>
-        <div class="hint">· <b>신청</b> = 예정+완료 일정의 합계, <b>완료</b> = 관리자가 '완료' 처리한 실제 근무시간, 불참은 시간 합계에서 빠집니다. 학생 행을 누르면 그 학생의 일정만 볼 수 있어요.</div>
+        <div class="hint">&#xB7; <b>신청</b> = 예정+완료 일정의 합계, <b>완료</b> = 관리자가 '완료' 처리한 실제 근무시간, 불참은 시간 합계에서 빠집니다. 학생 행을 누르면 그 학생의 일정만 볼 수 있어요.</div>
       </div>
 
       <div id="pList" class="card hidden">
-        <h2><span>전체 일정 <small id="listCnt" style="color:var(--sub);font-weight:600"></small></span><button class="btn ghost sm" onclick="csvList()">? 엑셀(CSV)</button></h2>
+        <h2><span>전체 일정 <small id="listCnt" style="color:var(--sub);font-weight:600"></small></span><button class="btn ghost sm" onclick="csvList()">&#x2B07; 엑셀(CSV)</button></h2>
         <div class="filters">
           <select id="fStu" onchange="renderList()"></select>
           <select id="fMonth" onchange="renderList()"></select>
@@ -305,20 +306,20 @@ select.inl{padding:4px 6px;border-radius:8px;width:auto;font-size:13px}
           <thead><tr><th>날짜</th><th>성명</th><th>학번</th><th>학과</th><th>시간</th><th class="num">근무시간</th><th>상태</th><th>메모</th><th></th></tr></thead>
           <tbody id="listRows"></tbody>
         </table></div>
-        <div class="hint">· 상태는 표에서 바로 바꿀 수 있어요. 학생이 온 날은 '완료', 오지 않은 날은 '불참'으로 바꿔 주세요.</div>
+        <div class="hint">&#xB7; 상태는 표에서 바로 바꿀 수 있어요. 학생이 온 날은 '완료', 오지 않은 날은 '불참'으로 바꿔 주세요.</div>
       </div>
 
       <div id="pCal" class="card hidden">
         <h2>
           <span>날짜별 근무 학생</span>
           <span class="calnav">
-            <button id="aPrev" onclick="moveMonth('adm',-1)">?</button>
+            <button id="aPrev" onclick="moveMonth('adm',-1)">&#x2039;</button>
             <b id="aMonth"></b>
-            <button id="aNext" onclick="moveMonth('adm',1)">?</button>
+            <button id="aNext" onclick="moveMonth('adm',1)">&#x203A;</button>
           </span>
         </h2>
         <div id="admCal" class="cal"></div>
-        <div class="hint">· 이름을 누르면 수정, 빈 곳을 누르면 그 날짜로 일정을 추가합니다.</div>
+        <div class="hint">&#xB7; 이름을 누르면 수정, 빈 곳을 누르면 그 날짜로 일정을 추가합니다.</div>
       </div>
     </div>
   </section>
@@ -413,7 +414,7 @@ function showTab(t) {
   $('stuView').classList.toggle('hidden', t !== 'stu'); $('admView').classList.toggle('hidden', t !== 'adm');
 }
 
-// 달력 그리기 (cellFn(dateStr) → {cls, html, onclick})
+// 달력 그리기 (cellFn(dateStr) \u{2192} {cls, html, onclick})
 function drawCal(el, key, cellFn) {
   const [y, m] = key.split('-').map(Number);
   const first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate();
@@ -448,7 +449,7 @@ async function stuLogin(auto) {
     const r = await api('studentLogin', { sid, phone4 });
     S.stu = r.student; S.cred = { sid, phone4 }; ssSet('avg_stu', JSON.stringify(S.cred));
     $('stuLogin').classList.add('hidden'); $('stuMain').classList.remove('hidden');
-    $('hello').innerHTML = `${esc(S.stu.성명)} 님 반가워요 ??<small>${esc(S.stu.학과)} ${esc(S.stu.학년)} · ${esc(S.stu.학번)}</small>`;
+    $('hello').innerHTML = `${esc(S.stu.성명)} 님 반가워요 \u{1F44B}<small>${esc(S.stu.학과)} ${esc(S.stu.학년)} \u{B7} ${esc(S.stu.학번)}</small>`;
     S.stuMonth = initialMonth(); S.sel.clear();
     await loadMine();
   } catch (e) { ssSet('avg_stu', null); if (!auto) toast(e.message, true); }
@@ -487,7 +488,7 @@ function renderStuCal() {
   });
   $('stuCal').querySelectorAll('.day[data-d]').forEach(el => el.onclick = () => {
     const d = el.dataset.d;
-    if (S.mine.some(e => e.날짜 === d)) { toast('이미 신청한 날짜예요. 아래 \'내 일정\'에서 확인·취소할 수 있어요.'); return; }
+    if (S.mine.some(e => e.날짜 === d)) { toast('이미 신청한 날짜예요. 아래 \'내 일정\'에서 확인\u{B7}취소할 수 있어요.'); return; }
     if (!canPick(d)) return;
     S.sel.has(d) ? S.sel.delete(d) : S.sel.add(d); renderStuCal(); renderSelSum();
   });
@@ -506,7 +507,7 @@ function renderSelSum() {
   const btn = $('btnAdd');
   if (!n) { $('selSum').textContent = ''; btn.disabled = true; btn.textContent = '달력에서 날짜를 선택하세요'; return; }
   const list = [...S.sel].sort().map(d => `${Number(d.slice(5, 7))}/${Number(d.slice(8))}(${DOW[parseYmd(d).getDay()]})`).join(', ');
-  $('selSum').textContent = h ? `선택: ${list} → 하루 ${fmtH(h)}시간 × ${n}일 = ${fmtH(h * n)}시간` : '종료 시간은 시작 시간보다 늦어야 해요.';
+  $('selSum').textContent = h ? `선택: ${list} \u{2192} 하루 ${fmtH(h)}시간 \u{D7} ${n}일 = ${fmtH(h * n)}시간` : '종료 시간은 시작 시간보다 늦어야 해요.';
   btn.disabled = !h; btn.textContent = `선택한 ${n}일 신청하기`;
 }
 
@@ -515,7 +516,7 @@ async function stuSubmit() {
   if (!dates.length) return; if (toMin(end) <= toMin(start)) { toast('종료 시간은 시작 시간보다 늦어야 해요.', true); return; }
   try {
     const r = await api('addEntries', Object.assign({ dates, start, end, memo: $('tMemo').value.trim() }, S.cred));
-    toast(`${r.added}일 신청했어요! ??`); S.sel.clear(); $('tMemo').value = ''; await loadMine();
+    toast(`${r.added}일 신청했어요! \u{1F64C}`); S.sel.clear(); $('tMemo').value = ''; await loadMine();
   } catch (e) { toast(e.message, true); }
 }
 
@@ -551,7 +552,7 @@ async function admLoad() {
     $('fStu').innerHTML = '<option value="">전체 학생</option>' + S.roster.map(s => `<option value="${esc(s.학번)}">${esc(s.성명)} (${esc(s.학번)})</option>`).join('');
     $('fStu').value = S.filterStu;
     $('fMonth').innerHTML = '<option value="">전체 기간</option>' + monthsInPeriod().map(k => `<option value="${k}">${monthLabel(k)}</option>`).join('');
-    $('mStu').innerHTML = S.roster.map(s => `<option value="${esc(s.학번)}">${esc(s.성명)} · ${esc(s.학과)} ${esc(s.학년)}</option>`).join('');
+    $('mStu').innerHTML = S.roster.map(s => `<option value="${esc(s.학번)}">${esc(s.성명)} \u{B7} ${esc(s.학과)} ${esc(s.학년)}</option>`).join('');
     renderAdm();
   } catch (e) { toast(e.message, true); }
 }
@@ -590,20 +591,20 @@ function chkReset() { S.chk = {}; renderChk(); }
 function renderChk() {
   if (!S.chkDate) S.chkDate = todayStr();
   $('cDate').value = S.chkDate;
-  $('chkDow').textContent = `${DOW[parseYmd(S.chkDate).getDay()]}요일${CFG.holidays.includes(S.chkDate) ? ' · 공휴일' : ''}`;
+  $('chkDow').textContent = `${DOW[parseYmd(S.chkDate).getDay()]}요일${CFG.holidays.includes(S.chkDate) ? ' \u{B7} 공휴일' : ''}`;
   const es = chkEntries();
   const cnt = { 예정: 0, 완료: 0, 불참: 0 }; let hrs = 0;
   es.forEach(e => { const c = chkCur(e); cnt[c.상태]++; if (c.상태 === '완료' && toMin(c.종료) > toMin(c.시작)) hrs += hoursOf(c.시작, c.종료); });
-  $('chkSum').textContent = es.length ? `${es.length}명 · 완료 ${cnt.완료} / 불참 ${cnt.불참} / 미체크 ${cnt.예정} · 완료 ${fmtH(hrs)}시간` : '';
+  $('chkSum').textContent = es.length ? `${es.length}명 \u{B7} 완료 ${cnt.완료} / 불참 ${cnt.불참} / 미체크 ${cnt.예정} \u{B7} 완료 ${fmtH(hrs)}시간` : '';
   $('chkList').innerHTML = es.length ? es.map(e => {
     const c = chkCur(e); const dirty = chkIsDirty(e); const id = esc(e.id);
     const opt = (v) => TIMES.map(t => `<option ${t === v ? 'selected' : ''}>${t}</option>`).join('');
     return `<div class="ckrow st-${c.상태} ${dirty ? 'dirty' : ''}">
-      <button class="ckbox" onclick="chkCycle('${id}')" title="누를 때마다 예정→완료→불참">${c.상태 === '불참' ? '?' : '?'}</button>
-      <div class="ckname" onclick="chkCycle('${id}')"><b>${esc(e.성명)}</b>${dirty ? ' <span class="badge s-예정" style="font-size:11px">변경됨</span>' : ''}<small>${esc(e.학과)} ${esc(e.학년)} · ${esc(e.학번)}${e.메모 ? ' · ' + esc(e.메모) : ''}</small></div>
+      <button class="ckbox" onclick="chkCycle('${id}')" title="누를 때마다 예정\u{2192}완료\u{2192}불참">${c.상태 === '불참' ? '\u{2715}' : '\u{2713}'}</button>
+      <div class="ckname" onclick="chkCycle('${id}')"><b>${esc(e.성명)}</b>${dirty ? ' <span class="badge s-예정" style="font-size:11px">변경됨</span>' : ''}<small>${esc(e.학과)} ${esc(e.학년)} \u{B7} ${esc(e.학번)}${e.메모 ? ' \u{B7} ' + esc(e.메모) : ''}</small></div>
       <div class="cktime"><select onchange="chkSet('${id}',{시작:this.value})">${opt(c.시작)}</select>~<select onchange="chkSet('${id}',{종료:this.value})">${opt(c.종료)}</select>
         <span style="min-width:44px;text-align:right;font-weight:700">${toMin(c.종료) > toMin(c.시작) ? fmtH(hoursOf(c.시작, c.종료)) + 'h' : '-'}</span></div>
-      <div class="seg">${['완료', '불참', '예정'].map(s => `<button class="s-${s} ${c.상태 === s ? 'on' : ''}" onclick="chkSet('${id}',{상태:'${s}'})">${s === '완료' ? '? 완료' : s === '불참' ? '? 불참' : '예정'}</button>`).join('')}</div>
+      <div class="seg">${['완료', '불참', '예정'].map(s => `<button class="s-${s} ${c.상태 === s ? 'on' : ''}" onclick="chkSet('${id}',{상태:'${s}'})">${s === '완료' ? '\u{2713} 완료' : s === '불참' ? '\u{2715} 불참' : '예정'}</button>`).join('')}</div>
     </div>`;
   }).join('') : `<div class="empty">${fmtDate(S.chkDate)}에 신청한 학생이 없습니다.</div>`;
   const taken = new Set(es.map(e => e.학번));
@@ -680,7 +681,7 @@ function filtered() {
 }
 function renderList() {
   const a = filtered(); const h = a.filter(e => e.상태 !== '불참').reduce((s, e) => s + e.시간, 0);
-  $('listCnt').textContent = `${a.length}건 · ${fmtH(h)}시간`;
+  $('listCnt').textContent = `${a.length}건 \u{B7} ${fmtH(h)}시간`;
   $('listRows').innerHTML = a.length ? a.map(e => `<tr>
     <td>${fmtDate(e.날짜)}</td><td><b>${esc(e.성명)}</b></td><td>${esc(e.학번)}</td><td>${esc(e.학과)}</td>
     <td>${e.시작} ~ ${e.종료}</td><td class="num">${fmtH(e.시간)}</td>
@@ -711,7 +712,7 @@ function renderAdmCal() {
 
 async function quickStatus(id, v) {
   const e = S.all.find(x => x.id === id); if (!e) return;
-  try { await api('adminSave', { pin: S.pin, entry: Object.assign({}, e, { 상태: v }) }); toast(`${e.성명} · ${fmtDate(e.날짜)} → ${v}`); await admLoad(); }
+  try { await api('adminSave', { pin: S.pin, entry: Object.assign({}, e, { 상태: v }) }); toast(`${e.성명} \u{B7} ${fmtDate(e.날짜)} \u{2192} ${v}`); await admLoad(); }
   catch (err) { toast(err.message, true); await admLoad(); }
 }
 
@@ -722,7 +723,7 @@ function openEdit(id, date, preset) {
   $('mDate').value = e ? e.날짜 : (date || todayStr());
   fillTimes($('mStart'), e ? e.시작 : '09:00'); fillTimes($('mEnd'), e ? e.종료 : '17:00');
   $('mStatus').value = e ? e.상태 : (preset.상태 || '예정'); $('mMemo').value = e ? e.메모 : '';
-  $('mInfo').textContent = e ? `등록: ${e.등록자 || '-'} ${e.등록일시 || ''} · 최종 수정: ${e.수정일시 || '-'}` : '관리자가 추가하는 일정은 주말·공휴일도 입력할 수 있습니다.';
+  $('mInfo').textContent = e ? `등록: ${e.등록자 || '-'} ${e.등록일시 || ''} \u{B7} 최종 수정: ${e.수정일시 || '-'}` : '관리자가 추가하는 일정은 주말\u{B7}공휴일도 입력할 수 있습니다.';
   $('mDel').classList.toggle('hidden', !e); $('modal').classList.remove('hidden');
 }
 function closeEdit() { $('modal').classList.add('hidden'); }
@@ -735,13 +736,13 @@ async function saveEntry() {
 }
 async function delEntry(id) {
   id = id || S.editId; const e = S.all.find(x => x.id === id); if (!e) return;
-  if (!confirm(`${e.성명} · ${fmtDate(e.날짜)} ${e.시작}~${e.종료} 일정을 삭제할까요?`)) return;
+  if (!confirm(`${e.성명} \u{B7} ${fmtDate(e.날짜)} ${e.시작}~${e.종료} 일정을 삭제할까요?`)) return;
   try { await api('adminDelete', { pin: S.pin, id }); closeEdit(); toast('삭제했습니다.'); await admLoad(); } catch (err) { toast(err.message, true); }
 }
 
 // CSV(엑셀) 다운로드
 function downloadCsv(name, rows) {
-  const csv = '?' + rows.map(r => r.map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const csv = '\u{FEFF}' + rows.map(r => r.map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   a.download = name; document.body.appendChild(a); a.click(); a.remove();
 }
